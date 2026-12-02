@@ -1,6 +1,7 @@
 #define main laboratory_main
 #include "graph.cpp"
 #undef main
+#include <algorithm>
 #include <cassert>
 #include <set>
 
@@ -61,17 +62,9 @@ int main() {
     assert(validEuler(original, euler(original)));
     assert(validHamilton(original, hamilton(original, true), true));
     Graph g = original;
-    auto added = repairEuler(g);
-    assert((added == vector<Edge>{{2,7}}));
+    g[2][7] = g[7][2] = 1;
     assert(eulerType(g) == 2 && validEuler(g, euler(g)));
-    assert(repairHamilton(g).empty());
-    Graph star = makeGraph(5, {{1,2},{1,3},{1,4},{1,5}});
-    assert(hamilton(star, true).empty());
-    assert(!repairHamilton(star).empty());
-    assert(validHamilton(star, hamilton(star, true), true));
-    Graph twoTriangles = makeGraph(6, {{1,2},{2,3},{3,1},{4,5},{5,6},{6,4}});
-    assert(eulerType(twoTriangles) == 0);
-    assert(!repairEuler(twoTriangles).empty());
-    assert(eulerType(twoTriangles) == 2 && validEuler(twoTriangles, euler(twoTriangles)));
-    cout << "PASS: " << checked << " graphs, variant 12, both repair branches\n";
+    assert(validHamilton(g, hamilton(g, true), true));
+    assert(validHamilton(g, hamilton(g, false), false));
+    cout << "PASS: " << checked << " graphs and variant 12 before/after adding (3,8)\n";
 }

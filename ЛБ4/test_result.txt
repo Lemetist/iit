@@ -1,0 +1,3 @@
+PASS: variant 12, optimum 29, 2 simple cycles of cost 33
+PASS: triangle, chain, disconnected, single, empty, invalid weight
+PASS: 120 random graphs vs independent state-space Dijkstra

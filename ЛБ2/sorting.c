@@ -23,7 +23,6 @@ void insertion(float *a, int n)
     }
 }
 
-/* Разбиение Хоара: опорным выбирается средний элемент. */
 int partition(float *a, int left, int right)
 {
     float pivot = a[left + (right - left) / 2];
@@ -51,8 +50,6 @@ void recursive_sort(float *a, int n)
 
 void iterative_sort(float *a, int n)
 {
-    /* Откладываем больший отрезок, обрабатываем меньший.
-       Поэтому для int-размеров достаточно 64 пар границ. */
     int ls[64], rs[64], top = 0;
     int left = 0, right = n - 1;
     for (;;) {
